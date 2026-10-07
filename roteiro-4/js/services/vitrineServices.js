@@ -1,9 +1,24 @@
 const STORAGE_KEY = 'garopaba_vitrine_servicos';
 
+export function carregarDadosIniciais(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DADOS_INICIAIS))
+    return DADOS_INICIAIS;
+}
+
 export function obterServicos() {
     const dados = localStorage.getItem(STORAGE_KEY);
-    return dados ? JSON.parse(dados) : [];
-}
+    if (!dados) {
+        return carregarDadosIniciais();
+    }
+    try {
+        return JSON.parse(dados)
+
+    } catch (e) {
+        console.error('Erro ao processar dados da vitrine:', e);
+        return[];
+    }
+    
+}   
 
 export function salvarServico(novoServico) {
     const servicos = obterServicos();
@@ -27,9 +42,9 @@ export function atualizarServico(id, dados) {
         ...dados,
         dataEdicao: new Date().toISOString()
     };
-    localStorage.setItem(STORAGE_KEY,
-        JSON.stringify(servicos));
-    return servicos[index];
+        localStorage.setItem(STORAGE_KEY,
+            JSON.stringify(servicos));
+        return servicos[index];
     }
     return null;
 }
@@ -41,7 +56,7 @@ export function removerServico(id) {
     return filtrados;
 }
 
-const DADOS_INICIAIS = [ 
+export const DADOS_INICIAIS = [ 
     {
         id: '1',
         nome: 'Clube do Gelo',
@@ -51,7 +66,7 @@ const DADOS_INICIAIS = [
         telefone: '48999992333',
         descricao:  'Uma experiência de imersão no gelo que restaura a vida'
 
-    }, 
-    {}, 
-    {}
+    }
 ];
+
+

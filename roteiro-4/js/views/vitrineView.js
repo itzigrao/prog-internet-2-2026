@@ -90,6 +90,7 @@ export function exibirToast(mensagem, tipo = 'success') {
     const toastEl = document.getElementById('toastNotificacao');
     const toastMsg = document.getElementById('toastMensagem');
     const toastTitulo = document.getElementById('toastTitulo');
+    
     if (toastEl && toastMsg) {
         toastMsg.innerText = mensagem;
         if (toastTitulo) {
