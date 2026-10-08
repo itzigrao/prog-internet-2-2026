@@ -96,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bairro: getVal('bairro'),
       precoBase: parseFloat(getVal('precoBase')) || 0,
       telefone: getVal('telefone'),
+      link: getVal('link'),
       descricao: getVal('descricao')
     };
 
@@ -139,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('bairro').value = item.bairro;
         document.getElementById('precoBase').value = item.precoBase;
         document.getElementById('telefone').value = item.telefone;
+        document.getElementById('link').value = item.link
         document.getElementById('descricao').value = item.descricao;
 
         if (modalTitulo) {

@@ -17,9 +17,26 @@ export function formatarTelefone(fone) {
     return fone;
 }
 
+export function formatarLink(url) {
+    if (!url) return '';
+
+    //remove espaços em branco nas pontas
+    let link = url.trim()
+
+    // Se o link já começa com http:// ou https://, retorna ele mesmo
+    if (/^https?:\/\//i.test(link)) {
+        return link;
+    }
+
+    // Se não tiver, adiciona o https:// no início
+    return `https://${link}`;
+}
+
 export function escapeHtml(texto) {
     const div = document.createElement('div');
     div.textContent = texto;
     return div.innerHTML;
 }
+
+
 

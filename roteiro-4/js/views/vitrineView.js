@@ -1,4 +1,4 @@
-import { formatarMoeda, formatarTelefone, escapeHtml} from '../utils/formatters.js'
+import { formatarMoeda, formatarTelefone, escapeHtml, formatarLink} from '../utils/formatters.js'
 
 const CORES_CATEGORIA = {
     'Alimentação': 'success',
@@ -46,6 +46,11 @@ export function criarCardHtml(s){
                         <a href="https://wa.me/55${telNumeros}" target="_blank"
                         class="btn btn-sm btn-outline-success rounded-pill px-3 fw-bold">
                         <i class="bi bi-whatsapp me-1"></i>${formatarTelefone(s.telefone)}
+                        </a>
+
+                        <a href="${formatarLink(s.link)}" target="_blank"
+                        class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">
+                        <i class="bi bi-link me"></i>
                         </a>
 
                         <div class="d-flex gap-1">

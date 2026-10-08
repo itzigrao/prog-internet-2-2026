@@ -14,23 +14,25 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;">
-        <div id="toastNotificacao"
-            class="toas align-items-center text-bg-success border-0 shadow-lg"
-            role="alert">
-            <div class="d-flex">
-                <div class="toast-body d-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle-fill fs-5"></i>
-                    <div>
-                        <strong id="toastTitulo" class="d-block">Sucesso!</strong>
-                        <span id="toastMenssagem">Operação realizada com êxito.</span>
-                    </div>
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-            </div>
-        </div> 
-    </div>
   
+  <!-- Container de Toasts com corpo #toastMensagem -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;">
+    <div id="toastNotificacao"
+      class="toast align-items-center text-bg-success border-0 shadow-lg"
+      role="alert">
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill fs-5"></i>
+            <div>
+              <strong id="toastTitulo" class="d-block">Sucesso!</strong>
+              <span id="toastMensagem">Operação realizada com êxito.</span>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+  </div>
 
   <!-- HERO BANNER -->
   <header class="hero-banner shadow-sm">
@@ -148,6 +150,11 @@
                 <input type="tel" class="form-control rounded-3" id="telefone" placeholder="48999998888" required pattern="[0-9]{10,11}">
                 <div class="invalid-feedback">Informe um telefone válido com DDD (10 ou 11 dígitos).</div>
               </div>
+            
+              <div class="col-md-6">
+                <label for="link" class="form-label small fw-bold text-muted">Domínio / Site</label>
+                <input type="text" class="form-control rounded-3" id="link" placeholder="www.vitrine.com">
+              </div>
             </div>
 
             <div class="mb-3">
@@ -155,7 +162,7 @@
               <textarea class="form-control rounded-3" id="descricao" rows="3" placeholder="Descreva os produtos, serviços, diferenciais ou formas de atendimento..." required></textarea>
               <div class="invalid-feedback">Insira uma breve descrição sobre o negócio.</div>
             </div>
-          </div>
+          </div> 
 
           <div class="modal-footer border-0 pt-0">
             <button type="button" class="btn btn-light rounded-pill px-4 text-muted fw-bold" data-bs-dismiss="modal">Cancelar</button>

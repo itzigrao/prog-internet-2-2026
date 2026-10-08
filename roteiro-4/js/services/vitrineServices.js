@@ -1,5 +1,19 @@
 const STORAGE_KEY = 'garopaba_vitrine_servicos';
 
+export const DADOS_INICIAIS = [ 
+    {
+        id: '1',
+        nome: 'Clube do Gelo',
+        categoria: 'Turismo',
+        bairro: 'Centro de Ibiraquera',
+        precoBase: 150.00,
+        telefone: '48999992333',
+        descricao:  'Uma experiência de imersão no gelo que restaura a vida'
+
+    }
+];
+
+
 export function carregarDadosIniciais(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(DADOS_INICIAIS))
     return DADOS_INICIAIS;
@@ -56,17 +70,5 @@ export function removerServico(id) {
     return filtrados;
 }
 
-export const DADOS_INICIAIS = [ 
-    {
-        id: '1',
-        nome: 'Clube do Gelo',
-        categoria: 'Turismo',
-        bairro: 'Centro de Ibiraquera',
-        precoBase: 150.00,
-        telefone: '48999992333',
-        descricao:  'Uma experiência de imersão no gelo que restaura a vida'
-
-    }
-];
 
 
